@@ -19,3 +19,9 @@ Optional: create a Build Hook in Netlify/Vercel and paste it in `BUILD_HOOK_URL`
 - Visitors in the EEA, UK and Switzerland need a Google-certified consent banner (CMP) once ads are on. The built-in bar is only a notice.
 - After approval: put your publisher id and slot ids in `config.js` (ADSENSE) and the line AdSense gives you in `ads.txt`.
 - Approval is Google's decision. This structure covers the technical requirements, not the approval itself.
+
+## Install as an app (PWA)
+Visitors can install Horizon Daily from their browser ("Install app" button or Add to Home screen). It is the same website, so AdSense ads work the same way.
+- `sw.js` only handles this site's own pages and files. It never touches AdSense, Google Fonts or Supabase, so ads and live data always load fresh.
+- After AdSense is live, open the installed app once on your phone and check that the sticky ad does not cover any button.
+- When you change `sw.js`, bump `VERSION` inside it.

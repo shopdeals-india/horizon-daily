@@ -130,3 +130,15 @@ if(!LIVE){
   const b=document.getElementById('badge');if(b)b.hidden=false;
   const l=document.getElementById('legal');if(l)l.insertAdjacentHTML('beforeend',' <span>Preview mode: the site is not connected to its database yet.</span>');
 }
+
+/* installable app (PWA): offline fallback only; the service worker never touches ads or the database */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/^\/admin\.html/.test(location.pathname)){
+  addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});
+}
+let _ip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();_ip=e;const b=document.getElementById('installbtn');if(b)b.hidden=false});
+addEventListener('appinstalled',()=>{_ip=null;const b=document.getElementById('installbtn');if(b)b.hidden=true});
+document.addEventListener('click',async e=>{
+  if(!e.target.closest('#installbtn')||!_ip)return;
+  _ip.prompt();try{await _ip.userChoice}catch(_){}_ip=null;e.target.closest('#installbtn').hidden=true;
+});

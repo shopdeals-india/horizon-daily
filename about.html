@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About Us | Horizon Daily</title>
 <meta name="description" content="Learn who we are, what Horizon Daily covers, how we report and how we handle corrections.">
 <link rel="canonical" href="https://yourdomain.com/about.html">
@@ -17,6 +17,11 @@
 <meta name="twitter:description" content="Learn who we are, what Horizon Daily covers, how we report and how we handle corrections.">
 <meta name="theme-color" content="#0b1424">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horizon Daily">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,800&family=Source+Serif+4:wght@400;600;700&family=Public+Sans:wght@400;600;800&display=swap">
@@ -26,7 +31,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="util"><div class="wrap">
   <div class="r"><span id="today"></span><span class="badge" id="badge" hidden>PREVIEW MODE</span></div>
-  <div class="r"><button id="savedbtn" type="button">Saved (<span id="savedn">0</span>)</button><button id="theme" type="button">Dark / Light</button></div>
+  <div class="r"><button id="savedbtn" type="button">Saved (<span id="savedn">0</span>)</button><button id="installbtn" type="button" hidden>Install app</button><button id="theme" type="button">Dark / Light</button></div>
 </div></div>
 <header class="mast"><div class="wrap">
   <div><a class="logo" href="/" aria-label="Horizon Daily home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#0b1424"/><circle cx="24" cy="22" r="9" fill="#ff7a3d"/><path d="M0 28h48v20H0z" fill="#0a6c80"/><path d="M4 33h40M9 38h30M14 43h20" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/></svg><span>Horizon <i>Daily</i></span></a><div class="tagline" id="edlabel">Global edition · Independent reporting from every corner</div></div>
