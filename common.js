@@ -128,5 +128,5 @@ function bindNewsletter(){
 /* preview-mode notice when no database is connected */
 if(!LIVE){
   const b=document.getElementById('badge');if(b)b.hidden=false;
-  const l=document.getElementById('legal');if(l)l.insertAdjacentHTML('beforeend',' <span>Preview mode: sample stories are shown until the site is connected to Supabase.</span>');
+  const l=document.getElementById('legal');if(l)l.insertAdjacentHTML('beforeend',' <span>Preview mode: the site is not connected to its database yet.</span>');
 }

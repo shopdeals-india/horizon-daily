@@ -8,12 +8,6 @@ function getKey(){
   const P=new URLSearchParams(location.search);
   return P.get('s')||P.get('id')||'';
 }
-function sampleStory(key){
-  const id=String(key).replace(/^sample-/,'');
-  const x=[...S,...OP].find(v=>String(v.id)===id);
-  if(!x)return null;
-  return {...x,id:String(x.id),slug:'',op:!!x.role,ts:Date.now()-Number(x.id)*36e5,updated:Date.now()-Number(x.id)*36e5,tags:[],views:0,status:'published',imgAlt:''};
-}
 function cardHtml(x){
   return `<a class="card" href="${articleUrl(x)}"><span class="img">${art(x)}</span><span class="tx">${chip(x.s)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="meta">${esc(x.a)} \u00B7 ${esc(x.m)}</span></span></a>`;
 }
@@ -66,7 +60,7 @@ async function loadLists(cur){
   if(LIVE){
     const {data}=await sb.from('stories').select('id,slug,title,summary,section,author,image_url,image_alt,views,created_at,is_opinion').eq('status','published').order('created_at',{ascending:false}).limit(200);
     rows=(data||[]).map(fromRow).filter(x=>!x.op);
-  }else rows=S.map((x,i)=>({...x,id:String(x.id),slug:'',views:100-i*5,ts:Date.now()-i*36e5,status:'published',tags:[]}));
+  }
   const others=rows.filter(x=>x.id!==cur.id);
   const tr=others.slice().sort((a,b)=>b.views-a.views||b.ts-a.ts).slice(0,5);
   $('#trl').innerHTML=tr.map((x,i)=>`<a class="rk" href="${articleUrl(x)}"><i>${i+1}</i><span><b>${esc(x.t)}</b><small>${SEC[x.s].n} \u00B7 ${esc(x.m)}</small></span></a>`).join('')||'<p class="hint">Nothing yet.</p>';
@@ -82,8 +76,7 @@ async function loadLists(cur){
   const pre=document.body.dataset.pre==='1',key=getKey();
   await initSession();
   let s=null;
-  if(!LIVE)s=sampleStory(key);
-  else if(key){
+  if(LIVE&&key){
     const isId=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key);
     const r=await sb.from('stories').select('*').eq(isId?'id':'slug',key).maybeSingle();
     if(r.data)s=fromRow(r.data);

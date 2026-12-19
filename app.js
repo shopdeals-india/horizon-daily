@@ -1,19 +1,11 @@
 /* Home page: latest stories, trending, categories, video, opinion, search and filters. */
-const TAGS={1:['Climate','Shipping'],2:['Economy','Interest rates'],3:['AI','Chips'],4:['Oceans','Discovery'],5:['Health','Fitness'],6:['Football'],7:['Film','Awards'],8:['Weather','Climate'],9:['Rail','Travel'],10:['AI','Open source'],11:['Cricket'],12:['Space','Moon'],13:['AI','Hospitals'],14:['Museums','Art'],15:['Climate','Cities'],16:['Payments','Fintech'],101:['Media'],102:['Economy'],103:['Privacy'],104:['Climate','Cities']};
 const WXC={'London':[51.51,-0.13],'New York':[40.71,-74.01],'Mumbai':[19.08,72.88],'Tokyo':[35.68,139.69],'Sydney':[-33.87,151.21],'Nairobi':[-1.29,36.82]};
 const WCODE={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
-const LIVEBLOG=[{t:'14:32',x:'Delegates return to the main hall for the final plenary vote.'},{t:'14:05',x:'Draft text circulated: phased targets, review clause after three years.'},{t:'13:40',x:'Industry groups ask for clearer fuel-supply commitments.'},{t:'12:58',x:'Talks resume after a short recess.'}];
 
 let ALL=[],VIDS=[],unit='C',city='London',wx=null;
 const st={sec:'top',term:'',ed:'global',tag:'',shown:9};
 
 /* ---------- data ---------- */
-function loadSample(){
-  const base=Date.now();
-  ALL=[...S.map((x,i)=>({...x,id:String(x.id),op:false,views:100-i*5,ts:base-i*36e5,tags:TAGS[x.id]||[],status:'published',fts:0,slug:''})),
-       ...OP.map((x,i)=>({...x,id:String(x.id),op:true,views:0,ts:base-(i+20)*36e5,tags:TAGS[x.id]||[],status:'published',fts:0,slug:''}))];
-  VIDS=VID.map(v=>({sample:true,id:'s'+v.x,title:v.t,duration:v.d,s:v.s,x:v.x}));
-}
 async function loadStories(){
   const {data,error}=await sb.from('stories').select('*').eq('status','published').order('created_at',{ascending:false}).limit(300);
   if(error){toast('Could not load stories');return}
@@ -37,7 +29,6 @@ function pool(){
 }
 
 /* ---------- drawing ---------- */
-function spark(sd,up){const R=rnd(sd);let p='',y=12;for(let i=0;i<14;i++){y=Math.max(3,Math.min(21,y+(R()-(up?.42:.58))*7));p+=(i?'L':'M')+(i*5.2).toFixed(1)+' '+y.toFixed(1)}return `<svg viewBox="0 0 70 24" aria-hidden="true"><path d="${p}" fill="none" stroke="${up?'#12945f':'#e03131'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 function tick(){
   const all=stories(),br=all.filter(x=>x.breaking).map(x=>x.t),base=all.slice(0,8).map(x=>x.t).filter(t=>!br.includes(t));
   $('#tkx').textContent=[...br,...base].slice(0,10).join('   \u2022   ')||'Welcome to Horizon Daily';
@@ -62,7 +53,7 @@ function render(){
   $('#gt').textContent=st.term?`Results for "${st.term}"`:(st.tag?'#'+st.tag:(st.sec==='top'?'Latest':SEC[st.sec].n));
   $('#cnt').textContent=g.length+(g.length===1?' story':' stories');
   const card=x=>`<a class="card" href="${articleUrl(x)}"><span class="img">${art(x)}</span><span class="tx">${chip(x.s)}<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="meta">${esc(x.a)} \u00B7 ${esc(x.m)}${isSaved(x.id)?' \u00B7 \u2605 Saved':''}</span></span></a>`;
-  const empty=LIVE&&!ALL.length?'No stories have been published yet.':'No stories match. Try another word or section.';
+  const empty=!ALL.length?(LIVE?'No stories have been published yet.':'The site is not connected to its database yet.'):'No stories match. Try another word or section.';
   $('#grid').innerHTML=vis.length?vis.map((x,i)=>card(x)+(i===5&&vis.length>6?'<div class="ad-slot adc" data-slot="inarticle" role="complementary" aria-label="Advertisement"><!-- AD SLOT: In-feed ad inside the story grid --><small>Advertisement</small></div>':'')).join(''):`<div class="none">${empty}</div>`;
   const left=g.length-vis.length;
   $('#more').style.display=left>0?'':'none';
@@ -82,13 +73,9 @@ function renderOpinion(){
 function renderVideos(){
   $('#video').style.display=VIDS.length?'':'none';
   $('#vs').innerHTML=VIDS.map(v=>{
-    if(v.sample){const o={id:200+v.x,s:v.s,t:v.title};return `<button class="v" data-v="1" type="button"><span class="img">${art(o)}<span class="play"><b>&#9654;</b></span><span class="dur">${esc(v.duration)}</span></span><h3>${esc(v.title)}</h3></button>`}
     return `<a class="v" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.yt}"><span class="img"><img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="${esc(v.title)}" loading="lazy"><span class="play"><b>&#9654;</b></span>${v.duration?`<span class="dur">${esc(v.duration)}</span>`:''}</span><h3>${esc(v.title)}</h3></a>`}).join('');
 }
 function renderStatic(){
-  $('#scores').innerHTML=SCORES.map(x=>`<div class="sc"><span>${x.a}</span><b>${x.sa}</b><span>${x.b}</span><b>${x.sb}</b><small>${x.l} \u00B7 ${x.live?'<span class="live">LIVE</span> ':''}${x.st}</small></div>`).join('');
-  $('#mkts').innerHTML=MK.map(x=>`<div class="mr"><span>${x.n}</span>${spark(x.sd,x.c>0)}<span class="${x.c>0?'up':'dn'}">${x.v} ${x.c>0?'\u25B2':'\u25BC'}${Math.abs(x.c).toFixed(2)}%</span></div>`).join('');
-  $('#livel').innerHTML=LIVEBLOG.map(l=>`<div class="lv"><b>${l.t}</b><span>${l.x}</span></div>`).join('');
   $('#wxc').innerHTML=Object.keys(WXC).map(c=>`<option>${c}</option>`).join('');
 }
 async function loadWx(){
@@ -117,7 +104,6 @@ document.addEventListener('click',e=>{
     try{history.replaceState(null,'',st.tag?'/?tag='+encodeURIComponent(st.tag):'/')}catch(_){}
     filtersChanged();return;
   }
-  if(e.target.closest('[data-v]')){toast('Demo video: playback is not included in this sample.')}
 });
 $('#q').addEventListener('input',e=>{st.term=e.target.value.trim();filtersChanged()});
 $('#q').form.addEventListener('submit',e=>e.preventDefault());
@@ -134,7 +120,7 @@ $('#wxu').onclick=()=>{unit=unit==='C'?'F':'C';renderWx()};
   st.sec=SEC[P.get('sec')]?P.get('sec'):'top';st.term=(P.get('q')||'').trim();st.tag=(P.get('tag')||'').trim();
   $('#q').value=st.term;
   renderStatic();loadWx();
-  if(!LIVE){loadSample();render();renderVideos();return}
+  if(!LIVE){render();renderVideos();return}
   render();renderVideos();
   await Promise.all([loadStories(),loadVideos()]);
 })();
