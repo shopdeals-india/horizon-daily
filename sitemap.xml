@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template only. `node scripts/build.mjs` regenerates this file with every published story. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://yourdomain.com/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+<url><loc>https://yourdomain.com/about.html</loc><priority>0.4</priority></url>
+<url><loc>https://yourdomain.com/contact.html</loc><priority>0.4</priority></url>
+<url><loc>https://yourdomain.com/privacy-policy.html</loc><priority>0.3</priority></url>
+<url><loc>https://yourdomain.com/disclaimer.html</loc><priority>0.3</priority></url>
+<url><loc>https://yourdomain.com/terms.html</loc><priority>0.3</priority></url>
+</urlset>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Horizon Daily</title>
+<meta name="description" content="Horizon Daily admin panel.">
+<link rel="canonical" href="https://yourdomain.com/admin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Horizon Daily">
+<meta property="og:title" content="Admin | Horizon Daily">
+<meta property="og:description" content="Horizon Daily admin panel.">
+<meta property="og:url" content="https://yourdomain.com/admin.html">
+<meta property="og:image" content="https://yourdomain.com/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Admin | Horizon Daily">
+<meta name="twitter:description" content="Horizon Daily admin panel.">
+<meta name="theme-color" content="#0b1424">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,800&family=Source+Serif+4:wght@400;600;700&family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="adminpage">
+<header class="admbar"><div class="wrap"><a class="logo" href="/" style="text-decoration:none"><span>Horizon <i style="color:var(--accent)">Daily</i></span><small>Admin</small></a>
+<div style="display:flex;gap:8px"><a href="/" target="_blank" rel="noopener">View site</a><button id="out" type="button" hidden>Sign out</button></div></div></header>
+<main class="wrap" id="main">
+<section class="panel" id="login" hidden>
+  <h1>Admin sign in</h1><p class="hint">For site staff only.</p>
+  <form class="af" id="lf" style="margin-top:14px">
+    <label>Email<input id="le" type="email" required autocomplete="email"></label>
+    <label>Password<input id="lp" type="password" required autocomplete="current-password"></label>
+    <button class="go" type="submit">Sign in</button>
+    <button class="lnk" id="lforgot" type="button">Forgot your password?</button>
+    <div id="lst" role="status" style="font-size:14px;color:var(--link);min-height:20px"></div>
+  </form>
+</section>
+<section class="panel" id="denied" hidden><h1>No admin access</h1><p class="hint">You are signed in, but this account is not an admin. Ask the site owner to give it admin rights.</p></section>
+<section class="panel" id="setup" hidden><h1>Connect your database</h1><p class="hint">Fill in SUPABASE_URL and SUPABASE_ANON_KEY in config.js, then reload this page.</p></section>
+<section id="panel" hidden>
+  <div class="tabs" role="tablist" aria-label="Admin sections">
+    <button role="tab" data-tab="stories" aria-selected="true">Stories</button>
+    <button role="tab" data-tab="videos" aria-selected="false">Videos</button>
+    <button role="tab" data-tab="comments" aria-selected="false">Comments</button>
+    <button role="tab" data-tab="messages" aria-selected="false">Messages</button>
+    <button role="tab" data-tab="subs" aria-selected="false">Subscribers</button>
+  </div>
+  <div id="tab-stories">
+    <div class="adm"><h2 id="edh">New story</h2>
+    <form id="admf" autocomplete="off">
+      <label>Headline<input id="adt" maxlength="200"></label>
+      <label>Web address (slug)<input id="adslug" maxlength="80" placeholder="filled in from the headline"></label>
+      <label>Summary (also the search description)<textarea id="add" rows="2" maxlength="400"></textarea></label>
+      <label>Story text<textarea id="adb" rows="12" placeholder="Separate paragraphs with a blank line."></textarea></label>
+      <div class="row">
+        <label>Section<select id="ads"><option value="world">World</option><option value="business">Business</option><option value="sports">Sports</option><option value="tech">Tech</option><option value="science">Science</option><option value="health">Health</option><option value="culture">Culture</option></select></label>
+        <label>Region<select id="adr"><option value="global">Global</option><option value="americas">Americas</option><option value="europe">Europe</option><option value="asia">Asia-Pacific</option></select></label>
+      </div>
+      <div class="row"><label>Author<input id="ada" maxlength="60"></label><label>Tags, separated by commas<input id="adg" maxlength="120"></label></div>
+      <label>Cover photo<input id="adf" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+      <label>Photo description (alt text, for accessibility and search)<input id="adalt" maxlength="200"></label>
+      <div id="adp" class="prev"></div>
+      <div class="row chk"><label><input type="checkbox" id="adbrk"> Breaking news</label><label><input type="checkbox" id="adfeat"> Make it the lead story</label><label><input type="checkbox" id="adop"> Opinion column</label></div>
+      <div class="btns"><button type="submit" class="pri" id="adpub">Publish</button><button type="button" id="addraft">Save draft</button><button type="button" id="addel" hidden>Delete</button><button type="button" id="adview" hidden>View page</button><button type="button" id="adnew">New story</button></div>
+      <div id="adstat" role="status"></div>
+    </form></div>
+    <h2 style="font:800 22px var(--f-d);margin:0 0 10px">All stories</h2><div id="adlist"></div>
+  </div>
+  <div id="tab-videos" hidden><div class="adm"><h2>Add a video</h2>
+    <div class="row"><label>Title<input id="vdt" maxlength="160"></label><label>YouTube link<input id="vdu" maxlength="200" placeholder="https://www.youtube.com/watch?v=..."></label><label>Length<input id="vdd" maxlength="10" placeholder="4:12"></label></div>
+    <div class="btns" style="margin-top:12px"><button type="button" id="vdadd" class="pri">Add video</button></div><div id="vdstat" class="hint" role="status"></div></div>
+    <div id="vdlist"></div></div>
+  <div id="tab-comments" hidden><h2 style="font:800 22px var(--f-d);margin:0 0 6px">Reported comments</h2><div id="rplist"></div>
+    <h2 style="font:800 22px var(--f-d);margin:26px 0 6px">Latest comments</h2><div id="cmlist"></div></div>
+  <div id="tab-messages" hidden><h2 style="font:800 22px var(--f-d);margin:0 0 6px">Contact messages</h2><div id="mglist"></div></div>
+  <div id="tab-subs" hidden><h2 style="font:800 22px var(--f-d);margin:0 0 6px">Newsletter subscribers</h2><p class="hint" id="subn"></p><div class="btns" style="margin:10px 0"><button type="button" id="subcopy">Copy all emails</button></div><div id="sblist"></div></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js"></script>
+<script defer src="/shared.js"></script>
+<script defer src="/common.js"></script>
+<script defer src="/admin.js"></script>
+</body>
+</html>
